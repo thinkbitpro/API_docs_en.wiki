@@ -23,15 +23,17 @@
 
 ## WebSocket Market API
 + [WebSocket introduction](https://github.com/thinkbitpro/api_en/wiki/websocket_api_v1_reference#websocket-introduction)
-+ [Subscribe \& Unsubscribe](https://github.com/thinkbitpro/api_en/wiki/websocket_api_v1_reference#topic)
-+ [Price data](https://github.com/thinkbitpro/api_en/wiki/websocket_api_v1_reference#price-data)
-+ [Market data](https://github.com/thinkbitpro/api_en/wiki/websocket_api_v1_reference#market-data)
-+ [History data](https://github.com/thinkbitpro/api_en/wiki/websocket_api_v1_reference#history-data)
-+ [Deal data](https://github.com/thinkbitpro/api_en/wiki/websocket_api_v1_reference#deal-data)
-+ [Handicap data](https://github.com/thinkbitpro/api_en/wiki/websocket_api_v1_reference#handicap-data)
++ [Connect](https://github.com/thinkbitpro/api_en/wiki/websocket_api_v2_reference#connect)
++ [Public channel](https://github.com/thinkbitpro/api_en/wiki/websocket_api_v2_reference#public_channel)
+    + [Market history channel](https://github.com/thinkbitpro/api_en/wiki/websocket_api_v2_reference#market-history-channel)
+    + [Market ticker channel](https://github.com/thinkbitpro/api_en/wiki/websocket_api_v2_reference#ticker-channel)
+    + [Ticker channel](https://github.com/thinkbitpro/api_en/wiki/websocket_api_v2_reference#ticker-channel)
+    + [History channel](https://github.com/thinkbitpro/api_en/wiki/websocket_api_v2_reference#history-channel)
+    + [Deal channel](https://github.com/thinkbitpro/api_en/wiki/websocket_api_v2_reference#deal-channel)
+    + [Handicap channel](https://github.com/thinkbitpro/api_en/wiki/websocket_api_v2_reference#handicap-channel)
 
 ## ~~Quotes API v1~~
 > Version V1 is outdated and will stop providing support in the future. The V2 version is recommended;
 + [REST API v1](https://github.com/thinkbitpro/API_docs_en-US/wiki/rest_api_v1_reference)
 + [WebSocket API v1](https://github.com/thinkbitpro/API_docs_en-US/wiki/websocket_api_v1_reference)
-+ [Data format](https://github.com/thinkbitpro/API_docs_en-US/wiki/dataformat_reference)
++ [Date format](https://github.com/thinkbitpro/API_docs_en-US/wiki/dataformat_reference)
