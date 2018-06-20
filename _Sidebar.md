@@ -7,17 +7,19 @@
 + [Account API](https://github.com/thinkbitpro/api_en/wiki/trade_api_reference#account-api)
 + [Order API](https://github.com/thinkbitpro/api_en/wiki/trade_api_reference#order-api)
 
-# Market API
+# Quotes API v2
 
 ## REST Market API
-+ [REST introduction](https://github.com/thinkbitpro/api_en/wiki/rest_api_v1_reference#rest-introduction)
-+ [Price data](https://github.com/thinkbitpro/api_en/wiki/rest_api_v1_reference#price-data)
-+ [Market data](https://github.com/thinkbitpro/api_en/wiki/rest_api_v1_reference#market-data)
-+ [History data](https://github.com/thinkbitpro/api_en/wiki/rest_api_v1_reference#history-data)
-+ [History data by time period](https://github.com/thinkbitpro/api_en/wiki/rest_api_v1_reference#history-data-by-time-period)
-+ [Deal data](https://github.com/thinkbitpro/api_en/wiki/rest_api_v1_reference#deal-data)
-+ [Handicap data](https://github.com/thinkbitpro/api_en/wiki/rest_api_v1_reference#handicap-data)
-+ [Server time](https://github.com/thinkbitpro/api_en/wiki/rest_api_v1_reference#server-time)
++ [REST introduction](https://github.com/thinkbitpro/api_en/wiki/rest_api_v2_reference#rest-introduction)
++ [Response data format](https://github.com/thinkbitpro/api_en/wiki/rest_api_v2_reference#response-data-format)
++ [Endpoint](https://github.com/thinkbitpro/api_en/wiki/rest_api_v2_reference#endpoint)
+    + [Market history endpoint](https://github.com/thinkbitpro/api_en/wiki/rest_api_v2_reference#market-history-endpoint)
+    + [Market ticker endpoint](https://github.com/thinkbitpro/api_en/wiki/rest_api_v2_reference#market-ticker-endpoint)
+    + [Ticker endpoint](https://github.com/thinkbitpro/api_en/wiki/rest_api_v2_reference#ticker-endpoint)
+    + [History endpoint](https://github.com/thinkbitpro/api_en/wiki/rest_api_v2_reference#history-endpoint)
+    + [Deal endpoint](https://github.com/thinkbitpro/api_en/wiki/rest_api_v2_reference#deal-endpoint)
+    + [Handicap endpoint](https://github.com/thinkbitpro/api_en/wiki/rest_api_v2_reference#handicap-endpoint)
+    + [Time endpoint](https://github.com/thinkbitpro/api_en/wiki/rest_api_v2_reference#time-endpoint)
 
 ## WebSocket Market API
 + [WebSocket introduction](https://github.com/thinkbitpro/api_en/wiki/websocket_api_v1_reference#websocket-introduction)
@@ -28,7 +30,8 @@
 + [Deal data](https://github.com/thinkbitpro/api_en/wiki/websocket_api_v1_reference#deal-data)
 + [Handicap data](https://github.com/thinkbitpro/api_en/wiki/websocket_api_v1_reference#handicap-data)
 
-## Market Data format
-+ [JSON introduction](https://github.com/thinkbitpro/api_en/wiki/data_format_reference#JSON-introduction)
-+ [Status code](https://github.com/thinkbitpro/api_en/wiki/data_format_reference#status-code)
-+ [Keyword](https://github.com/thinkbitpro/api_en/wiki/data_format_reference#keyword)
+## ~~Quotes API v1~~
+> Version V1 is outdated and will stop providing support in the future. The V2 version is recommended;
++ [REST API v1](https://github.com/thinkbitpro/API_docs_en-US/wiki/rest_api_v1_reference)
++ [WebSocket API v1](https://github.com/thinkbitpro/API_docs_en-US/wiki/websocket_api_v1_reference)
++ [Date format](https://github.com/thinkbitpro/API_docs_en-US/wiki/dataformat_reference)
