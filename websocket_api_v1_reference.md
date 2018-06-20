@@ -1,4 +1,4 @@
-## WebSocket API Reference
+## WebSocket API v1 Reference
 
 ### WebSocket introduction
 

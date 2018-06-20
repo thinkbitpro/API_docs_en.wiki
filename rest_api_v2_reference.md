@@ -1,4 +1,4 @@
-# REST API Reference
+# REST API v2 Reference
 
 ## REST introduction
 
