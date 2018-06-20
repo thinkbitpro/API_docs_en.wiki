@@ -34,4 +34,4 @@
 > Version V1 is outdated and will stop providing support in the future. The V2 version is recommended;
 + [REST API v1](https://github.com/thinkbitpro/API_docs_en-US/wiki/rest_api_v1_reference)
 + [WebSocket API v1](https://github.com/thinkbitpro/API_docs_en-US/wiki/websocket_api_v1_reference)
-+ [Date format](https://github.com/thinkbitpro/API_docs_en-US/wiki/dataformat_reference)
++ [Data format](https://github.com/thinkbitpro/API_docs_en-US/wiki/dataformat_reference)
