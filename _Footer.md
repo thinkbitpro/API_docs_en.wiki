@@ -1,3 +1,3 @@
-[Home](https://github.com/thinkbitpro/api_en/wiki)
+[Home](https://github.com/thinkbitpro/API_docs_en-US/wiki)
 
 _**ThinkBit Pro**_ 2018
