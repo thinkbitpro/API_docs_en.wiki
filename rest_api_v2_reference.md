@@ -66,7 +66,7 @@ Example:
 
 ## Endpoint
 
-### Market history period endpoint
+### Market history endpoint
 
 Query market period data of specified period  
 URI: **/v2/market/history**  
