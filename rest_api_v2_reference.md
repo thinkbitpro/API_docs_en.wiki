@@ -438,7 +438,7 @@ Used for handicap data, use half_even mode, range: **0～10**
 
 The max offset is 10. If trade pair precision < 10 then the max offset is the trade pair precision.
 
-Response example:
+Response data format:
 
 | Parameter    | Type  | Description |
 | :----------- | :-----|:----------- |

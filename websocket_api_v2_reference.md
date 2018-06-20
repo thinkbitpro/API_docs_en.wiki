@@ -1,276 +1,395 @@
-## WebSocket API v2 Reference
+# WebSocket API v2 Reference
 
-### WebSocket introduction
+## WebSocket introduction
 
 About WebSocket, [Wikipedia](https://en.wikipedia.org/wiki/WebSocket):
 > **WebSocket** is a computer communications protocol, providing full-duplex communication channels over a single TCP connection. The WebSocket protocol was standardized by the IETF as RFC 6455 in 2011, and the WebSocket API in Web IDL is being standardized by the W3C.<br/>
   The WebSocket protocol enables interaction between a web client (such as a browser) and a web server with lower overheads, facilitating real-time data transfer from and to the server. This is made possible by providing a standardized way for the server to send content to the client without being first requested by the client, and allowing messages to be passed back and forth while keeping the connection open.
 
-
-### Topic
-
-#### Connection
-
-Chrome console example:
+## Connect
+On Beta environment, for example:
 ``` javascript
-var websocket = new WebSocket(“wss://ws.thinkbit.com/v1/ticker”);
-websocket.send(...)；// request json
+var socket = new WebSocket("wss://ws.thinkbit-beta.com/v2/ticker/EOS_BTC");
 ```
 
-#### Subscribe
-
-Send subscribe request after topic connected, market data example:
-
-``` javascript
-{
-    "action": "subscribe",
-    "pairs": ["LTC_BTC", "ETH_BTC"]
-}
+Client side request:
+``` text
+GET wss://ws.thinkbit-beta.com/v2/ticker/EOS_BTC HTTP/1.1
+Host: ws.thinkbit-beta.com
+Connection: Upgrade
+Pragma: no-cache
+Cache-Control: no-cache
+Upgrade: websocket
+Sec-WebSocket-Version: 13
+Sec-WebSocket-Key: zVu/qw6mod9ivrbSex2GBw==
+Sec-WebSocket-Extensions: permessage-deflate; client_max_window_bits
 ```
 
-After the subscription is done, the server will push the current state immediately, and then push it when the market changes
-
-#### Unsubscribe
-
-When you need to unsubscribe, send unsubscribe request to the topic with subscription params, market data example:
-
-``` javascript
-{
-    "action": "unsubscribe",
-    "pairs": ["LTC_BTC", "ETH_BTC"]
-}
+Server side response:
+``` text
+HTTP/1.1 101 Switching Protocols
+Date: Thu, 14 Jun 2018 11:49:21 GMT
+Connection: upgrade
+Expires: Thu, 01 Jan 1970 00:00:01 GMT
+Cache-Control: no-cache, no-store, must-revalidate
+Upgrade: WebSocket
+Sec-WebSocket-Accept: ip3WBDpEnyzPMRPngEgDZgM+6lU=
 ```
 
-After the unsubscrition is done, server will stop push immediately.
+If you connect a non-existing channel, the server responds with an HTTP 404 status code, for example:
+``` javascript
+var socket = new WebSocket("wss://ws.thinkbit-beta.com/v2/unknown");
+```
 
-### Price data
+Client side request:
+``` text
+GET wss://ws.thinkbit-beta.com/v2/unknown HTTP/1.1
+Host: ws.thinkbit-beta.com
+Connection: Upgrade
+Pragma: no-cache
+Cache-Control: no-cache
+Upgrade: websocket
+Sec-WebSocket-Version: 13
+Sec-WebSocket-Key: BP2dOFyaJFIIb2+E77/7fA==
+Sec-WebSocket-Extensions: permessage-deflate; client_max_window_bits
+```
 
-Topic URI：**/v1/ticker**   
-Subscription format:
+Server side response:
+``` text
+HTTP/1.1 404 Not Found
+Date: Thu, 14 Jun 2018 11:51:47 GMT
+Content-Type: text/html
+Transfer-Encoding: chunked
+Connection: keep-alive
+Server: nginx
+Content-Encoding: gzip
+```
 
-| Param | Type   | Description       | Required |
-| ------ | :----- | :--------- | :------: |
-| pair   | string | name of trade pair |    yes    |
+If the connected channel exists but the parameters are incorrect, the server will actively disconnect after responding. For example:
+``` javascript
+var socket = new WebSocket("wss://ws.thinkbit-beta.com/v2/ticker/EOS");
+```
 
-Example:
+Client side example:
+``` text
+GET wss://ws.thinkbit-beta.com/v2/ticker/EOS HTTP/1.1
+Host: ws.thinkbit-beta.com
+Connection: Upgrade
+Pragma: no-cache
+Cache-Control: no-cache
+Upgrade: websocket
+Sec-WebSocket-Version: 13
+Sec-WebSocket-Key: /ulaHe5O/DCNxbF30evMWQ==
+Sec-WebSocket-Extensions: permessage-deflate; client_max_window_bits
+```
 
+Server side response:
+``` text
+HTTP/1.1 101 Switching Protocols
+Date: Thu, 14 Jun 2018 11:54:49 GMT
+Connection: upgrade
+Expires: Thu, 01 Jan 1970 00:00:01 GMT
+Cache-Control: no-cache, no-store, must-revalidate
+Upgrade: WebSocket
+Sec-WebSocket-Accept: 4RdyPxpw7+pNAG6bpU5l/gwSIEY=
+```
+
+## Push stream data format
++ All API response data should be in JSON format
++ response data includes code & data field
++ code field is currently unused
+
+## Public channel
+
+### Market history channel
+URI：**/v2/market/history/{period}**  
+Parameter:
+
+| Parameter | Type   | Description       | Required |
+| --------- | :----- | :--------- | :------: |
+| pair      | string | name of trade pair |    yes    |
+
+Period:
+
+|  Parameter  | Definition  |  Parameter  | Definition  |  Parameter  | Definition  |
+| :---: | :---: | :---: | :---: | :---: | :---: |
+|  1m   |  1 minute  |  1h   |  1 hour  |  1d   |    1 day    |
+|  5m   |  5 minutes |  2h   |  2 hours |  1w   |    1 week   |
+|  15m  | 15 minutes |  4h   |  4 hours |  1M   |    1 month  |
+|  30m  | 30 minutes |  6h   |  6 hours |
+|       |            |  12h  | 12 hours |
+
+Connect example:
+``` javascript
+var socket = new WebSocket("wss://ws.thinkbit-beta.com/v2/market/history/1m");
+```
+
+Push example:
 ``` javascript
 {
     "code":0,
-    "data": {
-        "time": 1525927809274,                  // time, in ms
-        "pair": "EOS_BTC",                      // name of trade pair
-        "current": "150.68411158",              // current price
-        "volume_current": "65.47544137",        // current volume
-        "increment_24h" :"0",                   // price change in 24 hours
-        "highest_24h": "150.99986053",          // highest price in 24 hours
-        "volume_24h": "636520.64962147",        // deal volume in 24 hours
-        "lowest_24h": "150.0000316",            // lowest price in 24 hours
-        "lowest_ask": "150.00053424",           // lowest ask
-        "lowest_ask_amount": "79.17789682",     // lowest ask amount
-        "highest_bid": "150.9998536",           // highest bid
-        "highest_bid_amount": "37.09795197"     // highest bid amount
+    "data":[
+        {
+            "time":1528986000000,   // time, in millisecond
+            "values":[
+                "0.00195183",       // open price of period
+                "0.00195183",       // close price of period
+                "0.00195183",       // lowest price of period
+                "0.00195183",       // highest price of period
+                "0",                // trading volume
+                "0",                // turnover
+                "0.00195183",       // close price of last period
+                "0",                // number of trades
+                "8.33"              // trading volume of close price
+            ],
+            "pair":"EOS_BTC"        // name of trade pair
+        },
+        {
+            "time":1528986000000,
+            "values":[
+                "0.08019",
+                "0.08019",
+                "0.08019",
+                "0.08019",
+                "0",
+                "0",
+                "0.08019",
+                "0",
+                "111.3"
+            ],
+            "pair":"TB_USDT"
+        }
+    ]
+}
+```
+
+### Market ticker channel
+URI：**/v2/market/ticker**  
+Parameter: none  
+Connect example：
+``` javascript
+var socket = new WebSocket("wss://ws.thinkbit-beta.com/v2/market/ticker");
+```
+
+Push example:
+``` javascript
+{
+    "code":0,
+    "data":[
+        {
+            "time":1528986763185,           // time, in millisecond
+            "volume_current":"8.33",        // trading volume of current price
+            "volume_24h":"0",               // trading volume in 24 hours
+            "increment_24h":"0",            // price change value in 24 hours
+            "highest_24h":"0.00195183",     // highest price in 24 hours
+            "lowest_24h":"0.00195183",      // lowest price in 24 hours
+            "lowest_ask":"0.00238328",      // lowest ask
+            "lowest_ask_amount":"0.1",      // lowest ask amount
+            "highest_bid":"0.00195608",     // highest bid
+            "highest_bid_amount":"17.86",   // highest bid amount
+            "current":"0.00195183",         // current price
+            "pair":"EOS_BTC"                // name of trade pair
+        },
+        {
+            "time":1528986763995,
+            "volume_current":"111.3",
+            "volume_24h":"0",
+            "increment_24h":"0",
+            "highest_24h":"0.08019",
+            "lowest_24h":"0.08019",
+            "lowest_ask":"0",
+            "lowest_ask_amount":"0",
+            "highest_bid":"0",
+            "highest_bid_amount":"0",
+            "current":"0.08019",
+            "pair":"TB_USDT"
+        }
+    ]
+}
+```
+
+### Ticker channel
+URI：**/v2/ticker/{pair}**   
+Parameter:
+
+| Parameter | Type   | Description        | Required |
+| :-------- | :----- | :----------------- | :------: |
+| pair      | string | name of trade pair |    yes   |
+
+Connect example:
+``` javascript
+var socket = new WebSocket("wss://ws.thinkbit-beta.com/v2/ticker/EOS_BTC");
+```
+
+Push example:
+``` javascript
+{
+    "code":0,
+    "data":{
+        "time":1528984385184,           // time, in millisecond
+        "volume_current":"8.33",        // trading volume of current price
+        "volume_24h":"0",               // trading volume in 24 hours
+        "increment_24h":"0",            // price change value in 24 hours
+        "highest_24h":"0.00195183",     // highest price in 24 hours
+        "lowest_24h":"0.00195183",      // lowest price in 24 hours
+        "current":"0.00195183",         // current price
+        "highest_bid":"0.00195564",     // highest bid
+        "highest_bid_amount":"12.39",   // highest bid amount
+        "lowest_ask":"0.00238328",      // lowest ask
+        "lowest_ask_amount":"0.1",      // lowest ask amount
+        "pair":"EOS_BTC"                // name of trade pair
     }
 }
 ```
 
-### Market data
+### History channel
+URI：**/v2/history/{pair}/{period}**  
+Parameter:
 
-Topic URI：**/v1/market**  
-Subscription format:
+| Parameter | Type     | Description          | Required |
+| :-------- | :------- | :------------------- | :------: |
+| pair      | string   | name of trade pair   |    yes   |
+| period    | string   | market period        |    yes   |
 
-| Param         | Type        | Description | Required |
-| ------------- |:------------- | :-----| :-----:|
-| action | string | subscribe or unsubscribe<br/>default value is subscribe without this param | no |
-| pairs | string | name of trade pairs<br/> multiple pairs delimited by comma<br/>return all pairs without this param | no |
+Period:
 
-Subscribe to specified trade pair, example:
+|  Parameter  | Definition  |  Parameter  | Definition  |  Parameter  | Definition  |
+| :---: | :---: | :---: | :---: | :---: | :---: |
+|  1m   |  1 minute  |  1h   |  1 hour  |  1d   |    1 day    |
+|  5m   |  5 minutes |  2h   |  2 hours |  1w   |    1 week   |
+|  15m  | 15 minutes |  4h   |  4 hours |  1M   |    1 month  |
+|  30m  | 30 minutes |  6h   |  6 hours |
+|       |            |  12h  | 12 hours |
+
+Connect example:
 ``` javascript
-{
-    "action": "subscribe",
-    "pairs": ["LTC_BTC", "ETH_BTC"]
-}
-```
-Subscribe to all trade pairs, example:
-
-``` javascript
-{
-    "action": "subscribe"
-}
+var socket = new WebSocket("wss://ws.thinkbit-beta.com/v2/history/EOS_BTC/1m");
 ```
 
-Push data format:  
-Market data set, example:
+Push example:
 ``` javascript
 {
     "code": 0,
     "data": [
         {
-            "time": 1525881600000,      // time, in ms  
-             "values":[
-                "150.56736061",         // start price
-                "150.68411158",         // end price
-                "150.0000316",          // lowest price
-                "150.99986053",         // highest price
-                "636520.64962147",      // deal amount
-                "95797659.63281007",    // deal volume
-                "150.56736061",         // end price of last period
-                "12791",                // deal numbers
-                "65.47544137"           // current volume
+            "time":1528988700000,   // time, in millisecond
+            "values":[
+                "0.00195183",       // open price of period
+                "0.00195183",       // close price of period
+                "0.00195183",       // lowest price of period
+                "0.00195183",       // highest price of period
+                "0",                // trading volume
+                "0",                // turnover
+                "0.00195183",       // close price of last period
+                "0",                // number of trades
+                "8.33"              // trading volume of close price
             ],
-            "pair": "EOS_BTC"           // name of trade pair
-        },
-        ...
-        {"time":1525881600000,"values":["150.06453312","150.54050683","150.0052226","150.99869319","8069.04664474","1214571.6974991019910329","150.06453312","161","62.83798772"],"pair":"ETH_BTC"}]}
-```
-
-### History data
-
-Topic URI：**/v1/history**  
-Subscription format:
-
-| Param         | Type        | Description | Required |
-| ------------- |:------------- | :-----| :-----:|
-| pair | string | name of trade pair | yes |
-| period | string | market period, reference: [$Period][$Period] | yes |
-
-Example:
-``` javascript
-{
-    "action": "subscribe",
-    "pair": "ETH_BTC",          // name of trade pair
-    "period": "1m".             // market period, reference: $Period
-}
-```
-Push data format:  
-History data set, example:
-
-``` javascript
-{
-    "code": 0,
-    "data": [
-        {
-            "time": 1525929480000,  // time, in ms
-            "values": [
-                "150.68411158",     // start price
-                "150.68411158",     // end price
-                "150.68411158",     // lowest price
-                "150.68411158",     // highest price
-                "0",                // deal amount
-                "0",                // deal volume
-                "150.68411158",     // end price of last period
-                "0",                // deal numbers
-                "65.47544137"       // current volume
-            ],
-            "pair": "EOS_BTC"       // name of trade pair
-        },
-        ...
-        {"time":1525930020000,"values":["150.68411158","150.68411158","150.68411158","150.68411158","0","0","150.68411158","0","65.47544137"],"pair":"EOS_BTC"}
+            "pair":"EOS_BTC"        // name of trade pair
+        }
     ]
 }
 ```
 
-### Deal data
+### Deal channel
+URI：**/v2/deal/{pair}**  
+Parameter:
 
-Topic URI：**/v1/deal_list**  
-Subscription format:
+| Parameter | Type     | Description          | Required |
+| :-------- | :------- | :------------------- | :------: |
+| pair      | string   | name of trade pair   |    yes   |
 
-| Param         | Type  | Description          | Required |
-| ------------- | :-----|:------------- | :-----:|
-| pair | string | name of trade pair | yes |
-| size | int | length of data set | yes |
-
-Example:
-
+Connect example:
 ``` javascript
-{
-    "action": "subscribe",
-    "pair": "ETH_BTC",		// name of trade pair
-    "size": 10            	// initial dataset size, depends on deal frequency
-}
+var socket = new WebSocket("wss://ws.thinkbit-beta.com/v2/deal/EOS_BTC");
 ```
-Push data format:  
-Deal data set, example:
 
+Push example:
 ``` javascript
 {
     "code": 0,
-    "data": [
+    "data": [        
         {
-            "time": 1525926414642,    // time, in ms
-            "values": [
-                "150.68411158",       // deal price
-                "65.47544137"         // deal amount
+            "time":1528702831487,   // 时间，单位毫秒
+            "values":[
+                "0.00195183",       // 成交价
+                "8.33"              // 成交量
             ],
-            "side":"sell"             // sell or buy
+            "side":"sell"           // 成交方向
         },
-        ...
-        {"time":1525926414344,"values":["150.52814459","86.9870959"],"side":"buy"},
-        ...
-        {"time":1525926414143,"values":["150.42221019","28.64832951"],"side":"sell"}
+        {"time":1528696965362,"values":["0.00194654","2.41"],"side":"sell"}
     ]
 }
 ```
 
-### Handicap data
+### Handicap channel
 
-Topic URI：**/v1/handicap**  
-Subscription format:
+URI：**/v2/handicap/{pair}/{offset}/{accuracy}/{size}**  
+Parameter:
 
-| Param         | Type        | Description | Required |
-| ------------- |:------------- | :-----| :-----:|
-| pair | string | name of trade pair | yes |
-| size | int | length of data set | yes |
-| offset | int | float offset, reference: [$Offset][$Offset] | yes |
-| accuracy | int | statistical accuracy, reference: [$Accuracy][$Accuracy] | yes |
+| Param         | Type   | Description          | Required |
+| ------------- |:------ | :------------------- | :-------:|
+| pair          | string | name of trade pair   | yes      |
+| size          | int    | length of data set   | yes      |
+| offset        | int    | float offset         | yes      |
+| accuracy      | int    | statistical accuracy | yes      |
 
-Example:
-``` javascript
-{
-    "action": "subscribe",
-    "pair": "ETH_BTC",      // name of trade pair 
-    "size": 10,             // max deal levels: 5、10、20, 10 by default
-    "offset": 0,            // floating point offset, reference: $Offset
-    "accuracy": 1           // statistical accuracy, reference: $Accuracy
-}
-```
-Push data format:
+#### statistical accuracy  
+Used for handicap data query and push, use half_even mode  
 
-| Param         | Type  | Description          |
-| :------------ | :-----|:------------- |
+| Parameter |    Definition    |
+| :-------: | :--------------: |
+|  1        |  precision is 1  |
+|  2        | precision is 2.5 |
+|  5        |  precision is 5  |
+
+
+#### Floating point offset
+
+Used for handicap data, use half_even mode, range: **0～10**
+
+The max offset is 10. If trade pair precision < 10 then the max offset is the trade pair precision.
+
+Response date format:
+
+| Parameter    | Type  | Description |
+| :----------- | :-----|:----------- |
 | asks | array | sell side order set |
-| bids | array | buy side order set |
+| bids | array | buy side order set  |
 
-Example:
+Connect example:
+``` javascript
+var socket = new WebSocket("wss://ws.thinkbit-beta.com/v2/handicap/EOS_BTC/0/1/5");
+```
+
+Push example:
 ``` javascript
 {
-    "code": 0,
-    "data": {
-        "asks": [
+    "code":0,
+    "data":{
+        "asks":[
             {
-                "values": [
-                    "150.00053424",   // sell price
-                    "79.17789682"     // sell amount
+                "values":[
+                    "0.00241296",   // ask price
+                    "0.1"           // ask amount
                 ]
             },
-            ...
-            {"values":["150.00215146","35.46568449"]}
+            {"values":["0.00241235","0.2"]},
+            {"values":["0.00241082","0.1"]},
+            {"values":["0.00241067","0.11"]},
+            {"values":["0.00241052","0.1"]}
         ],
-        "bids": [
+        "bids":[
             {
-                "values": [
-                    "150.9998536",    // buy price
-                    "37.09795197"     // buy amount
+                "values":[
+                    "0.00073762",   // bid price
+                    "0.1"           // bid amount
                 ]
             },
-            ...
-            {"values":["150.99885442","55.41426742"]}
+            {"values":["0.00073767","0.1"]},
+            {"values":["0.00073818","0.1"]},
+            {"values":["0.00073889","0.1"]},
+            {"values":["0.00073912","0.1"]}
         ]
     }
 }
 ```
-
-[$Period]: https://github.com/thinkbitpro/api_en/wiki/data_format_reference#period-param
-[$Accuracy]: https://github.com/thinkbitpro/api_en/wiki/data_format_reference#final-precision-of-floating-point-number
-[$Offset]: https://github.com/thinkbitpro/api_en/wiki/data_format_reference#floating-point-offset
-[$StatusCode]: https://github.com/thinkbitpro/api_en/wiki/data_format_reference#status-code
