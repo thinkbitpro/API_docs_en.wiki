@@ -17,9 +17,9 @@
     + [Market ticker endpoint](https://github.com/thinkbitpro/api_en/wiki/rest_api_v2_reference#market-ticker-endpoint)
     + [Ticker endpoint](https://github.com/thinkbitpro/api_en/wiki/rest_api_v2_reference#ticker-endpoint)
     + [History endpoint](https://github.com/thinkbitpro/api_en/wiki/rest_api_v2_reference#history-endpoint)
-    + [Deal endpoint](https://github.com/thinkbitpro/api_en/wiki/rest_api_v1_reference#deal-endpoint)
-    + [Handicap endpoint](https://github.com/thinkbitpro/api_en/wiki/rest_api_v1_reference#handicap-endpoint)
-    + [Time endpoint](https://github.com/thinkbitpro/api_en/wiki/rest_api_v1_reference#time-endpoint)
+    + [Deal endpoint](https://github.com/thinkbitpro/api_en/wiki/rest_api_v2_reference#deal-endpoint)
+    + [Handicap endpoint](https://github.com/thinkbitpro/api_en/wiki/rest_api_v2_reference#handicap-endpoint)
+    + [Time endpoint](https://github.com/thinkbitpro/api_en/wiki/rest_api_v2_reference#time-endpoint)
 
 ## WebSocket Market API
 + [WebSocket introduction](https://github.com/thinkbitpro/api_en/wiki/websocket_api_v1_reference#websocket-introduction)
