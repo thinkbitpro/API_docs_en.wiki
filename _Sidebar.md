@@ -34,6 +34,6 @@
 
 ## ~~Quotes API v1~~
 > Version V1 is outdated and will stop providing support in the future. The V2 version is recommended;
-+ [REST API v1](https://github.com/thinkbitpro/API_docs_en/wiki/rest_api_v1_reference)
-+ [WebSocket API v1](https://github.com/thinkbitpro/API_docs_en/wiki/websocket_api_v1_reference)
-+ [Date format](https://github.com/thinkbitpro/API_docs_en/wiki/dataformat_reference)
++ [~~REST API v1~~](https://github.com/thinkbitpro/API_docs_en/wiki/rest_api_v1_reference)
++ [~~WebSocket API v1~~](https://github.com/thinkbitpro/API_docs_en/wiki/websocket_api_v1_reference)
++ [~~Date format~~](https://github.com/thinkbitpro/API_docs_en/wiki/dataformat_reference)
