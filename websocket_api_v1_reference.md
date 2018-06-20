@@ -270,7 +270,7 @@ Example:
 }
 ```
 
-[$Period]: https://github.com/thinkbitpro/api_en/wiki/data_format_reference#period-param
-[$Accuracy]: https://github.com/thinkbitpro/api_en/wiki/data_format_reference#final-precision-of-floating-point-number
-[$Offset]: https://github.com/thinkbitpro/api_en/wiki/data_format_reference#floating-point-offset
-[$StatusCode]: https://github.com/thinkbitpro/api_en/wiki/data_format_reference#status-code
+[$Period]: https://github.com/thinkbitpro/API_docs_en/wiki/data_format_reference#period-param
+[$Accuracy]: https://github.com/thinkbitpro/API_docs_en/wiki/data_format_reference#final-precision-of-floating-point-number
+[$Offset]: https://github.com/thinkbitpro/API_docs_en/wiki/data_format_reference#floating-point-offset
+[$StatusCode]: https://github.com/thinkbitpro/API_docs_en/wiki/data_format_reference#status-code

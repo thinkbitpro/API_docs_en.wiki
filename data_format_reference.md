@@ -104,4 +104,4 @@ Used for handicap data, use half_even mode, range: **0～10**
 
 The max offset is 10. If trade pair precision < 10 then the max offset is the trade pair precision. For short: **$Offset**
 
-[$StatusCode]: https://github.com/thinkbitpro/api_en/wiki/data_format_reference#status-code
+[$StatusCode]: https://github.com/thinkbitpro/API_docs_en/wiki/data_format_reference#status-code
