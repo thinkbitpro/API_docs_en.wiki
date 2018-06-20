@@ -483,8 +483,9 @@ Response example:
 }
 ```
 
-### Server time
-  
+### Time endpoint
+retrieve server time  
+
 URI: **/v2/time**  
 Method: **GET**  
 Parameter: null  
