@@ -411,7 +411,7 @@ Response example:
 ### Handicap endpoint
 
 Query handicap data of specified trade pair  
-URI：**/v2/handicap/{pair}?offset={offset}&accuracy={accuracy}&size={size}** 
+URI：**/v2/handicap/{pair}?offset={offset}&accuracy={accuracy}&size={size}**  
 Method: **GET**  
 Parameter:
 
