@@ -89,7 +89,7 @@ Period:
 
 Request example:
 ``` text
-curl https://api.thinkbit-beta.com/v2/market/history?period=1m
+curl https://api.thinkbit.com/v2/market/history?period=1m
 ```
 
 Response example:  
@@ -139,7 +139,7 @@ Method: **GET**
 
 Request example:
 ``` text
-curl https://api.thinkbit-beta.com/v2/market/ticker
+curl https://api.thinkbit.com/v2/market/ticker
 ```
 
 Response example:  
@@ -192,7 +192,7 @@ Parameter:
 
 Request example:
 ``` text
-curl https://api.thinkbit-beta.com/v2/ticker/EOS_BTC
+curl https://api.thinkbit.com/v2/ticker/EOS_BTC
 ```
 
 Response example:
@@ -242,7 +242,7 @@ Period:
 
 Request example:
 ``` text
-curl https://api.thinkbit-beta.com/v2/history/EOS_BTC?period=1m&size=2
+curl https://api.thinkbit.com/v2/history/EOS_BTC?period=1m&size=2
 ```
 
 Response example:  
@@ -308,7 +308,7 @@ Period:
 
 Request example:
 ``` text
-curl https://api.thinkbit-beta.com/v2/history/millis/EOS_BTC?period=1m&begin=1529337599000&end=1529423999000
+curl https://api.thinkbit.com/v2/history/millis/EOS_BTC?period=1m&begin=1529337599000&end=1529423999000
 ```
 
 Response example:  
@@ -380,7 +380,7 @@ Parameter:
 
 Request example:
 ``` text
-curl https://api.thinkbit-beta.com/v2/deal/EOS_BTC?size=2
+curl https://api.thinkbit.com/v2/deal/EOS_BTC?size=2
 ```
 
 Response example:  
@@ -447,7 +447,7 @@ Response data format:
 
 Request example:
 ``` text
-curl https://api.thinkbit-beta.com/v2/handicap/EOS_BTC?offset=0&accuracy=1&size=5
+curl https://api.thinkbit.com/v2/handicap/EOS_BTC?offset=0&accuracy=1&size=5
 ```
 
 Response example:

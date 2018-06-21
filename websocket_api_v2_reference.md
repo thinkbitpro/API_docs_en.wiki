@@ -9,13 +9,13 @@ About WebSocket, [Wikipedia](https://en.wikipedia.org/wiki/WebSocket):
 ## Connect
 On Beta environment, for example:
 ``` javascript
-var socket = new WebSocket("wss://ws.thinkbit-beta.com/v2/ticker/EOS_BTC");
+var socket = new WebSocket("wss://ws.thinkbit.com/v2/ticker/EOS_BTC");
 ```
 
 Client side request:
 ``` text
-GET wss://ws.thinkbit-beta.com/v2/ticker/EOS_BTC HTTP/1.1
-Host: ws.thinkbit-beta.com
+GET wss://ws.thinkbit.com/v2/ticker/EOS_BTC HTTP/1.1
+Host: ws.thinkbit.com
 Connection: Upgrade
 Pragma: no-cache
 Cache-Control: no-cache
@@ -38,13 +38,13 @@ Sec-WebSocket-Accept: ip3WBDpEnyzPMRPngEgDZgM+6lU=
 
 If you connect a non-existing channel, the server responds with an HTTP 404 status code, for example:
 ``` javascript
-var socket = new WebSocket("wss://ws.thinkbit-beta.com/v2/unknown");
+var socket = new WebSocket("wss://ws.thinkbit.com/v2/unknown");
 ```
 
 Client side request:
 ``` text
-GET wss://ws.thinkbit-beta.com/v2/unknown HTTP/1.1
-Host: ws.thinkbit-beta.com
+GET wss://ws.thinkbit.com/v2/unknown HTTP/1.1
+Host: ws.thinkbit.com
 Connection: Upgrade
 Pragma: no-cache
 Cache-Control: no-cache
@@ -67,13 +67,13 @@ Content-Encoding: gzip
 
 If the connected channel exists but the parameters are incorrect, the server will actively disconnect after responding. For example:
 ``` javascript
-var socket = new WebSocket("wss://ws.thinkbit-beta.com/v2/ticker/EOS");
+var socket = new WebSocket("wss://ws.thinkbit.com/v2/ticker/EOS");
 ```
 
 Client side example:
 ``` text
-GET wss://ws.thinkbit-beta.com/v2/ticker/EOS HTTP/1.1
-Host: ws.thinkbit-beta.com
+GET wss://ws.thinkbit.com/v2/ticker/EOS HTTP/1.1
+Host: ws.thinkbit.com
 Connection: Upgrade
 Pragma: no-cache
 Cache-Control: no-cache
@@ -121,7 +121,7 @@ Period:
 
 Connect example:
 ``` javascript
-var socket = new WebSocket("wss://ws.thinkbit-beta.com/v2/market/history/1m");
+var socket = new WebSocket("wss://ws.thinkbit.com/v2/market/history/1m");
 ```
 
 Push example:
@@ -168,7 +168,7 @@ URI：**/v2/market/ticker**
 Parameter: none  
 Connect example：
 ``` javascript
-var socket = new WebSocket("wss://ws.thinkbit-beta.com/v2/market/ticker");
+var socket = new WebSocket("wss://ws.thinkbit.com/v2/market/ticker");
 ```
 
 Push example:
@@ -218,7 +218,7 @@ Parameter:
 
 Connect example:
 ``` javascript
-var socket = new WebSocket("wss://ws.thinkbit-beta.com/v2/ticker/EOS_BTC");
+var socket = new WebSocket("wss://ws.thinkbit.com/v2/ticker/EOS_BTC");
 ```
 
 Push example:
@@ -263,7 +263,7 @@ Period:
 
 Connect example:
 ``` javascript
-var socket = new WebSocket("wss://ws.thinkbit-beta.com/v2/history/EOS_BTC/1m");
+var socket = new WebSocket("wss://ws.thinkbit.com/v2/history/EOS_BTC/1m");
 ```
 
 Push example:
@@ -300,7 +300,7 @@ Parameter:
 
 Connect example:
 ``` javascript
-var socket = new WebSocket("wss://ws.thinkbit-beta.com/v2/deal/EOS_BTC");
+var socket = new WebSocket("wss://ws.thinkbit.com/v2/deal/EOS_BTC");
 ```
 
 Push example:
@@ -358,7 +358,7 @@ Response date format:
 
 Connect example:
 ``` javascript
-var socket = new WebSocket("wss://ws.thinkbit-beta.com/v2/handicap/EOS_BTC/0/1/5");
+var socket = new WebSocket("wss://ws.thinkbit.com/v2/handicap/EOS_BTC/0/1/5");
 ```
 
 Push example:
