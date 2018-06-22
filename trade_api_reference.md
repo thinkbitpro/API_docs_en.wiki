@@ -266,7 +266,7 @@ Order format:
 
 | Param         | Description          | Type  |
 | ------------- |:------------- | :----:|
-| order_id | order number | string |
+| id | order number | string |
 | pair | name of trade pair | string |
 | type | market or limit | string |
 | side | buy or sell | string |
@@ -297,7 +297,7 @@ Response message body:
 ``` javascript
 [
     {
-        "order_id": "12345678",
+        "id": "12345678",
         "pair": "EOS_ETH",
         "type": "limit",
         "side": "buy",
