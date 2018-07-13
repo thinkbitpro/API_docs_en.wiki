@@ -26,12 +26,7 @@ The request header should include parameters of **key** and **signature** for si
 Suppose API key is abcdef and API secret is 123456  
 1\. Request message body:
 ``` javascript
-{
-    "pair": "ETH_BTC",
-    "price": 0.1,
-    "amount": 1.0,
-    "nonce": 1519808456000
-}
+{"pair":"ETH_BTC","price":0.1,"amount":1.0,"nonce":1519808456000}
 ```
 
 Python signature code, data is JSON string:
@@ -74,13 +69,13 @@ public class ThinkBitApiClient {
 
 2\. Use 123456 to do HMAC SHA512 for message body to get HEX format signarue:
 ``` text
-b70ef30c20c423dd5c63e210b17244a7dce750b7657f85fb67271cc60d5f875621434fa918caddca6469f3b460ba4e0980bd971d03ef62187028da5278a419bf
+d6c4117b2dca1db0acc4b7126d43fa1a0c62d69e231bd3b0e6c28b36627ff10ce01eb495f4390bcace072fe2f47d47bf5f4b94b63ba280931ae53834d3f96262
 ```
 
 3\. Add abcdef and the signature string to the request header:
 ``` text
 api_key: abcdef
-signature: b70ef30c20c423dd5c63e210b17244a7dce750b7657f85fb67271cc60d5f875621434fa918caddca6469f3b460ba4e0980bd971d03ef62187028da5278a419bf
+signature: d6c4117b2dca1db0acc4b7126d43fa1a0c62d69e231bd3b0e6c28b36627ff10ce01eb495f4390bcace072fe2f47d47bf5f4b94b63ba280931ae53834d3f96262
 ```
 
 ### 5. Error notification
