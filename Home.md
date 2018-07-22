@@ -9,6 +9,7 @@
 
 # Trade API Example
 + [Python](https://github.com/thinkbitpro/API_python_example)
++ [Java](https://github.com/thinkbitpro/API-java-example/tree/master)
 
 # Quotes API v2
 
