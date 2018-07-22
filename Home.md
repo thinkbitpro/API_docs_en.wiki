@@ -7,6 +7,9 @@
 + [Account API](https://github.com/thinkbitpro/API_docs_en/wiki/trade_api_reference#account-api)
 + [Order API](https://github.com/thinkbitpro/API_docs_en/wiki/trade_api_reference#order-api)
 
+# Trade API Example
++ [Python](https://github.com/thinkbitpro/API_python_example)
+
 # Quotes API v2
 
 ## REST Market API
