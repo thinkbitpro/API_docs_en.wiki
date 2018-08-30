@@ -69,7 +69,7 @@ Example:
 ### Market history endpoint
 
 Query market period data of specified period  
-URI: **/v2/market/history**  
+URI: **/v2/market/histories**  
 Method: **GET**  
 Parameter:
 
@@ -89,7 +89,7 @@ Period:
 
 Request example:
 ``` text
-curl https://api.thinkbit.com/v2/market/history?period=1d
+curl https://api.thinkbit.com/v2/market/histories?period=1d
 ```
 
 Response example:  
@@ -194,12 +194,12 @@ Response example:
 ### Market ticker endpoint
 
 Query market ticker data  
-URI: **/v2/market/ticker**  
+URI: **/v2/market/tickers**  
 Method: **GET**  
 
 Request example:
 ``` text
-curl https://api.thinkbit.com/v2/market/ticker
+curl https://api.thinkbit.com/v2/market/tickers
 ```
 
 Response example:  
@@ -304,7 +304,7 @@ Response example:
 Request example:
 Query market ticker data, use parameter filter result set
 ``` text
-curl https://api.thinkbit.com/v2/market/ticker?pairs=ETH_BTC,EOS_BTC,UNKNOWN
+curl https://api.thinkbit.com/v2/market/tickers?pairs=ETH_BTC,EOS_BTC,UNKNOWN
 ```
 
 Response example:

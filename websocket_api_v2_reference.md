@@ -102,7 +102,7 @@ Sec-WebSocket-Accept: 4RdyPxpw7+pNAG6bpU5l/gwSIEY=
 ## Public channel
 
 ### Market history channel
-URI：**/v2/market/history/{period}**  
+URI：**/v2/market/histories/{period}**  
 Parameter:
 
 | Parameter | Type   | Description       | Required |
@@ -121,7 +121,7 @@ Period:
 
 Connect example:
 ``` javascript
-var socket = new WebSocket("wss://ws.thinkbit.com/v2/market/history/1d");
+var socket = new WebSocket("wss://ws.thinkbit.com/v2/market/histories/1d");
 ```
 
 Push example:
@@ -224,11 +224,11 @@ Push example:
 ```
 
 ### Market ticker channel
-URI：**/v2/market/ticker**  
+URI：**/v2/market/tickers**  
 Parameter: none  
 Connect example：
 ``` javascript
-var socket = new WebSocket("wss://ws.thinkbit.com/v2/market/ticker");
+var socket = new WebSocket("wss://ws.thinkbit.com/v2/market/tickers");
 ```
 
 Push example:
