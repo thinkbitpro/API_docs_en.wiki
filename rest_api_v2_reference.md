@@ -66,7 +66,7 @@ Example:
 
 ## Endpoint
 
-### Market history endpoint
+### Market histories endpoint
 
 Query market period data of specified period  
 URI: **/v2/market/histories**  
@@ -191,7 +191,7 @@ Response example:
 }
 ```
 
-### Market ticker endpoint
+### Market tickers endpoint
 
 Query market ticker data  
 URI: **/v2/market/tickers**  
@@ -710,10 +710,10 @@ Response example:
 }
 ```
 
-### Handicap endpoint
+### Order book endpoint
 
-Query handicap data of specified trade pair  
-URI：**/v2/handicap/{pair}?offset={offset}&accuracy={accuracy}&size={size}**  
+Query order book data of specified trade pair  
+URI：**/v2/orderbook/{pair}?offset={offset}&accuracy={accuracy}&size={size}**  
 Method: **GET**  
 Parameter:
 
@@ -725,7 +725,7 @@ Parameter:
 | accuracy | int | statistical accuracy | yes |
 
 #### statistical accuracy  
-Used for handicap data query and push, use half_even mode  
+Used for order book data query and push, use half_even mode  
 
 | Parameter |    Definition    |
 | :-------: | :--------------: |
@@ -736,7 +736,7 @@ Used for handicap data query and push, use half_even mode
 
 #### Floating point offset
 
-Used for handicap data, use half_even mode, range: **0～10**
+Used for order book data, use half_even mode, range: **0～10**
 
 The max offset is 10. If trade pair precision < 10 then the max offset is the trade pair precision.
 
@@ -749,7 +749,7 @@ Response data format:
 
 Request example:
 ``` text
-curl https://api.thinkbit.com/v2/handicap/EOS_ETH?offset=0&accuracy=1&size=5
+curl https://api.thinkbit.com/v2/orderbook/EOS_ETH?offset=0&accuracy=1&size=5
 ```
 
 Response example:

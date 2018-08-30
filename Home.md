@@ -1,4 +1,4 @@
-# Trade API
+order-book# Trade API
 + [Protocol \& Request](https://github.com/thinkbitpro/API_docs_en/wiki/trade_api_reference#1-protocol--request)
 + [Request time check(Important)](https://github.com/thinkbitpro/API_docs_en/wiki/trade_api_reference#2-request-time-check)
 + [Request frequency check(Important)](https://github.com/thinkbitpro/API_docs_en/wiki/trade_api_reference#3-request-frequency-check)
@@ -17,12 +17,12 @@
 + [REST introduction](https://github.com/thinkbitpro/API_docs_en/wiki/rest_api_v2_reference#rest-introduction)
 + [Response data format](https://github.com/thinkbitpro/API_docs_en/wiki/rest_api_v2_reference#response-data-format)
 + [Endpoint](https://github.com/thinkbitpro/API_docs_en/wiki/rest_api_v2_reference#endpoint)
-    + [Market history endpoint](https://github.com/thinkbitpro/API_docs_en/wiki/rest_api_v2_reference#market-history-endpoint)
-    + [Market ticker endpoint](https://github.com/thinkbitpro/API_docs_en/wiki/rest_api_v2_reference#market-ticker-endpoint)
+    + [Market histories endpoint](https://github.com/thinkbitpro/API_docs_en/wiki/rest_api_v2_reference#market-histories-endpoint)
+    + [Market tickers endpoint](https://github.com/thinkbitpro/API_docs_en/wiki/rest_api_v2_reference#market-tickers-endpoint)
     + [Ticker endpoint](https://github.com/thinkbitpro/API_docs_en/wiki/rest_api_v2_reference#ticker-endpoint)
     + [History endpoint](https://github.com/thinkbitpro/API_docs_en/wiki/rest_api_v2_reference#history-endpoint)
     + [Deal endpoint](https://github.com/thinkbitpro/API_docs_en/wiki/rest_api_v2_reference#deal-endpoint)
-    + [Handicap endpoint](https://github.com/thinkbitpro/API_docs_en/wiki/rest_api_v2_reference#handicap-endpoint)
+    + [Order book endpoint](https://github.com/thinkbitpro/API_docs_en/wiki/rest_api_v2_reference#order-book-endpoint)
     + [Time endpoint](https://github.com/thinkbitpro/API_docs_en/wiki/rest_api_v2_reference#time-endpoint)
 
 ## WebSocket Market API
@@ -34,7 +34,7 @@
     + [Ticker channel](https://github.com/thinkbitpro/API_docs_en/wiki/websocket_api_v2_reference#ticker-channel)
     + [History channel](https://github.com/thinkbitpro/API_docs_en/wiki/websocket_api_v2_reference#history-channel)
     + [Deal channel](https://github.com/thinkbitpro/API_docs_en/wiki/websocket_api_v2_reference#deal-channel)
-    + [Handicap channel](https://github.com/thinkbitpro/API_docs_en/wiki/websocket_api_v2_reference#handicap-channel)
+    + [OrderBook channel](https://github.com/thinkbitpro/API_docs_en/wiki/websocket_api_v2_reference#order-book-channel)
 
 ## ~~Quotes API v1~~
 > Version V1 is outdated and will stop providing support in the future. The V2 version is recommended;

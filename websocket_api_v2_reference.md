@@ -451,9 +451,9 @@ Push example:
 }
 ```
 
-### Handicap channel
+### Order book channel
 
-URI：**/v2/handicap/{pair}/{offset}/{accuracy}/{size}**  
+URI：**/v2/orderbook/{pair}/{offset}/{accuracy}/{size}**  
 Parameter:
 
 | Param         | Type   | Description          | Required |
@@ -464,7 +464,7 @@ Parameter:
 | accuracy      | int    | statistical accuracy | yes      |
 
 #### statistical accuracy  
-Used for handicap data query and push, use half_even mode  
+Used for order book data query and push, use half_even mode  
 
 | Parameter |    Definition    |
 | :-------: | :--------------: |
@@ -475,7 +475,7 @@ Used for handicap data query and push, use half_even mode
 
 #### Floating point offset
 
-Used for handicap data, use half_even mode, range: **0～10**
+Used for order book data, use half_even mode, range: **0～10**
 
 The max offset is 10. If trade pair precision < 10 then the max offset is the trade pair precision.
 
@@ -488,7 +488,7 @@ Response date format:
 
 Connect example:
 ``` javascript
-var socket = new WebSocket("wss://ws.thinkbit.com/v2/handicap/EOS_ETH/0/1/5");
+var socket = new WebSocket("wss://ws.thinkbit.com/v2/orderbook/EOS_ETH/0/1/5");
 ```
 
 Push example:
