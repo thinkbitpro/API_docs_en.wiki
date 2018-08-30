@@ -34,7 +34,7 @@ order-book# Trade API
     + [Ticker channel](https://github.com/thinkbitpro/API_docs_en/wiki/websocket_api_v2_reference#ticker-channel)
     + [History channel](https://github.com/thinkbitpro/API_docs_en/wiki/websocket_api_v2_reference#history-channel)
     + [Deal channel](https://github.com/thinkbitpro/API_docs_en/wiki/websocket_api_v2_reference#deal-channel)
-    + [OrderBook channel](https://github.com/thinkbitpro/API_docs_en/wiki/websocket_api_v2_reference#order-book-channel)
+    + [Order Book channel](https://github.com/thinkbitpro/API_docs_en/wiki/websocket_api_v2_reference#order-book-channel)
 
 ## ~~Quotes API v1~~
 > Version V1 is outdated and will stop providing support in the future. The V2 version is recommended;
