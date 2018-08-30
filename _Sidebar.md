@@ -17,7 +17,7 @@ order-book# Trade API
 + [REST introduction](https://github.com/thinkbitpro/API_docs_en/wiki/rest_api_v2_reference#rest-introduction)
 + [Response data format](https://github.com/thinkbitpro/API_docs_en/wiki/rest_api_v2_reference#response-data-format)
 + [Endpoint](https://github.com/thinkbitpro/API_docs_en/wiki/rest_api_v2_reference#endpoint)
-    + [Market histories endpoint](https://github.com/thinkbitpro/API_docs_en/wiki/rest_api_v2_reference#market-history-endpoint)
+    + [Market history endpoint](https://github.com/thinkbitpro/API_docs_en/wiki/rest_api_v2_reference#market-history-endpoint)
     + [Market ticker endpoint](https://github.com/thinkbitpro/API_docs_en/wiki/rest_api_v2_reference#market-ticker-endpoint)
     + [Ticker endpoint](https://github.com/thinkbitpro/API_docs_en/wiki/rest_api_v2_reference#ticker-endpoint)
     + [History endpoint](https://github.com/thinkbitpro/API_docs_en/wiki/rest_api_v2_reference#history-endpoint)
