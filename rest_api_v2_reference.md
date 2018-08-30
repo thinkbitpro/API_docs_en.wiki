@@ -367,24 +367,6 @@ Response example:
 {
     "code": 0,
     "data": {
-        "time": 1529808143623,                  // time, in millisecond
-        "pair": "EOS_ETH",                      // name of trade pair
-        "current": "0.017761",                  // current price
-        "volume_current": "17.8058",            // trading volume of current price
-        "increment_24h": "-0.00071",            // price change value in 24 hours
-        "highest_24h": "0.019542",              // highest price in 24 hours
-        "lowest_24h": "0.01707",                // lowest price in 24 hours
-        "volume_24h": "18586.574699999997",     // trading volume in 24 hours
-        "highest_bid": "0.017106",              // highest bid
-        "highest_bid_amount": "28.83",          // highest bid amount
-        "lowest_ask": "0.017692",               // lowest ask
-        "lowest_ask_amount": "7.99"             // lowest ask amount
-    }
-}
-
-{
-    "code": 0,
-    "data": {
         "time": 1530862637941,                  // time, in millisecond
         "pair": "EOS_ETH",                      // name of trade pair
         "current": "0.018365",                  // current price
