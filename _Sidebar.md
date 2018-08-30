@@ -14,7 +14,6 @@
 # Quotes API v2
 
 ## REST Market API
-+ [REST introduction](https://github.com/thinkbitpro/API_docs_en/wiki/rest_api_v2_reference#rest-introduction)
 + [Response data format](https://github.com/thinkbitpro/API_docs_en/wiki/rest_api_v2_reference#response-data-format)
 + [Endpoint](https://github.com/thinkbitpro/API_docs_en/wiki/rest_api_v2_reference#endpoint)
     + [Market history endpoint](https://github.com/thinkbitpro/API_docs_en/wiki/rest_api_v2_reference#market-history-endpoint)
@@ -26,7 +25,6 @@
     + [Time endpoint](https://github.com/thinkbitpro/API_docs_en/wiki/rest_api_v2_reference#time-endpoint)
 
 ## WebSocket Market API
-+ [WebSocket introduction](https://github.com/thinkbitpro/API_docs_en/wiki/websocket_api_v1_reference#websocket-introduction)
 + [Connect](https://github.com/thinkbitpro/API_docs_en/wiki/websocket_api_v2_reference#connect)
 + [Public channel](https://github.com/thinkbitpro/API_docs_en/wiki/websocket_api_v2_reference#public_channel)
     + [Market history channel](https://github.com/thinkbitpro/API_docs_en/wiki/websocket_api_v2_reference#market-history-channel)
