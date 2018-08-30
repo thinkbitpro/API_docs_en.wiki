@@ -1,11 +1,5 @@
 # WebSocket API v2 Reference
 
-## WebSocket introduction
-
-About WebSocket, [Wikipedia](https://en.wikipedia.org/wiki/WebSocket):
-> **WebSocket** is a computer communications protocol, providing full-duplex communication channels over a single TCP connection. The WebSocket protocol was standardized by the IETF as RFC 6455 in 2011, and the WebSocket API in Web IDL is being standardized by the W3C.<br/>
-  The WebSocket protocol enables interaction between a web client (such as a browser) and a web server with lower overheads, facilitating real-time data transfer from and to the server. This is made possible by providing a standardized way for the server to send content to the client without being first requested by the client, and allowing messages to be passed back and forth while keeping the connection open.
-
 ## Connect
 On Beta environment, for example:
 ``` javascript

@@ -1,10 +1,5 @@
 # REST API v2 Reference
 
-## REST introduction
-
-About Representational State Transfer, [Wikipedia](https://en.wikipedia.org/wiki/REST):
-> **Representational State Transfer (REST)** is an architectural style that defines a set of constraints and properties based on HTTP. Web Services that conform to the REST architectural style, or RESTful web services, provide interoperability between computer systems on the Internet. REST-compliant web services allow the requesting systems to access and manipulate textual representations of web resources by using a uniform and predefined set of stateless operations. Other kinds of web services, such as SOAP web services, expose their own arbitrary sets of operations.
-
 ## Response data format
 - All API response data should be in JSON format
 - response data includes code & data field
@@ -66,7 +61,7 @@ Example:
 
 ## Endpoint
 
-### Market histories endpoint
+### Market history endpoint
 
 Query market period data of specified period  
 URI: **/v2/market/histories**  
@@ -191,7 +186,7 @@ Response example:
 }
 ```
 
-### Market tickers endpoint
+### Market ticker endpoint
 
 Query market ticker data  
 URI: **/v2/market/tickers**  
